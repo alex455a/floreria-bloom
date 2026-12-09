@@ -37,6 +37,18 @@ body {
   will-change: transform, opacity;
 }
 
+.amb-petal,
+.storm-petal {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
 .bouquet-img {
   filter: drop-shadow(0 30px 40px rgba(60, 10, 25, 0.18));
   user-select: none;
