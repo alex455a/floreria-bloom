@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --burgundy: #792b43;
+  --blush: #eca8ba;
+  --ivory: #fff8f1;
+  --green: #52634b;
+  --gold: #c5a46d;
+  --u-deep: #590d22;
+  --u-main: #a4133c;
+  --u-light: #ffb3c1;
+}
+
+@theme inline {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+}
+
+html,
+body {
+  background: var(--ivory);
+  color: var(--burgundy);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.serif {
+  font-family: var(--font-serif);
+}
+
+.petal {
+  position: absolute;
+  width: 18px;
+  height: 26px;
+  border-radius: 80% 0 80% 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.bouquet-img {
+  filter: drop-shadow(0 30px 40px rgba(60, 10, 25, 0.18));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
