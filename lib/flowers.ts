@@ -1,72 +1,93 @@
 // Floral universes from the BLOOM brief.
-// Images come from Higgsfield. Missing assets are null and the UI falls back gracefully.
-// When the files are placed in /public/assets, swap the URLs for local paths.
+// Images are optimised WebP files in /public/assets, produced by
+// scripts/fetch-images.mjs from the Higgsfield originals in lib/images.json.
 
-const CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_3N1kJHygrOnOJ5AfmGaTpsca5k9/";
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
+export const asset = (name: string) => `${BASE}/assets/${name}.webp`;
 
 export type Universe = {
   id: string;
   name: string;
-  flower: string;
-  tagline: string;
-  colors: [string, string, string]; // deep, main, light
-  bouquet: string | null;
-  single: string | null;
+  flower: string; // oversized background word
+  headline: [string, string, string]; // last line is set in italics
+  sub: string;
+  colors: [string, string, string]; // deep, main, light (petals, accents)
+  bg: string; // full-bleed background
+  ink: string; // text colour on that background
+  dark: boolean;
 };
 
 export const UNIVERSES: Universe[] = [
   {
     id: "roses",
     name: "Eternal Roses",
-    flower: "Rosas rojas",
-    tagline: "Love in full bloom.",
+    flower: "Roses",
+    headline: ["Love", "in full", "bloom."],
+    sub: "Para quien hace latir tu corazón.",
     colors: ["#590D22", "#A4133C", "#FFB3C1"],
-    bouquet: CDN + "hf_20261209_190145_7c4cdc09-3c78-4702-9935-36a238caf45e.97ad543ea8642d083752e4089e88b9656d2414b45b0762f3a494946b66f75b1a.png",
-    single: null,
+    bg: "radial-gradient(120% 90% at 60% 45%, #C2185B 0%, #A4133C 38%, #6D0F2E 78%, #3E0718 100%)",
+    ink: "#FFF1F4",
+    dark: true,
   },
   {
     id: "peonies",
     name: "Peony Dreams",
-    flower: "Peonías",
-    tagline: "Softness in every petal.",
+    flower: "Peonies",
+    headline: ["Softness", "in every", "petal."],
+    sub: "Delicadeza que se siente al primer vistazo.",
     colors: ["#B76E79", "#ECA8BA", "#FFF0F5"],
-    bouquet: CDN + "hf_20261209_190622_da8013b6-8428-4559-9f6d-1a769d2feb47.32ef7fc407ccc6a0722f9304bc691980c6946b0f591a590fc542b3abec94c854.png",
-    single: null,
+    bg: "radial-gradient(120% 90% at 60% 45%, #FFFFFF 0%, #FDEFF3 45%, #F6D7E0 100%)",
+    ink: "#6E3A45",
+    dark: false,
   },
   {
     id: "sunflowers",
     name: "Golden Sunshine",
-    flower: "Girasoles",
-    tagline: "Send a little sunshine.",
+    flower: "Sunflowers",
+    headline: ["Send a", "little", "sunshine."],
+    sub: "La felicidad crece donde la siembras.",
     colors: ["#C98B19", "#F8C537", "#FFF1B8"],
-    bouquet: CDN + "hf_20261209_190540_fb027253-983e-4153-ac74-db8c9c264e9c.ce792a1f7dd1ae9b6499424cea82c2e4088a7e6488b2c892cffdac849129fd59.png",
-    single: CDN + "hf_20261209_190542_7c00b2d7-e262-4554-9120-b6adaa85a3e1.29070e5eab9c92cc223023335e0482f5d96dc8982da0e368aa51b03faceb7137.png",
+    bg: "radial-gradient(120% 90% at 60% 45%, #FFFDF2 0%, #FFF4CC 45%, #FBE39A 100%)",
+    ink: "#5E4208",
+    dark: false,
   },
   {
     id: "lavender",
     name: "Lavender Whisper",
-    flower: "Lavanda",
-    tagline: "Beauty in the quiet.",
+    flower: "Lavender",
+    headline: ["Beauty", "in the", "quiet."],
+    sub: "Un momento de calma, envuelto en flores.",
     colors: ["#493267", "#9676BA", "#E8DDF5"],
-    bouquet: CDN + "hf_20261209_190624_87f3d0f3-a36e-425a-be86-afdda08715d4.8178e325987c0482472b5d4679835bf426721dcec8f03b1047a9b536c11ea798.png",
-    single: null,
+    bg: "radial-gradient(120% 90% at 60% 45%, #9C7CC6 0%, #7A5AA8 40%, #563A80 80%, #3B2560 100%)",
+    ink: "#F6F0FF",
+    dark: true,
   },
   {
     id: "lilies",
     name: "Ivory Elegance",
-    flower: "Lirios blancos",
-    tagline: "Purity in every bloom.",
+    flower: "Lilies",
+    headline: ["Purity", "in every", "bloom."],
+    sub: "La elegancia no necesita explicación.",
     colors: ["#52634B", "#DCDDC9", "#FFF9EE"],
-    bouquet: CDN + "hf_20261209_190539_8fbf2ee3-1b84-4bb7-9bde-45a36e9a1ca9.9a56bc61d8ee1e88dc8c371260f2f26c7eda7d963307ce894b762a21d43405b1.png",
-    single: CDN + "hf_20261209_190539_88abe99f-4699-4b19-82c7-7f690025a00a.92e912e08ca99e989e59b402dd77fc646f68724142ddd661e49ce43e4306e920.png",
+    bg: "radial-gradient(120% 90% at 60% 45%, #FFFFFF 0%, #FBF7EE 50%, #EFE9DA 100%)",
+    ink: "#3F4A39",
+    dark: false,
   },
   {
     id: "tulips",
     name: "Tulip Symphony",
-    flower: "Tulipanes",
-    tagline: "Every moment deserves flowers.",
+    flower: "Tulips",
+    headline: ["Every moment", "deserves", "flowers."],
+    sub: "Para cada día que merece celebrarse.",
     colors: ["#D85C55", "#FFA98E", "#FFE5D5"],
-    bouquet: CDN + "hf_20261209_190621_c307d1d6-fc94-47f9-879d-31adcad20caf.37fb24c6e90574d1875c9b0624c7c26b878fee35fa3c7d61d739b3aa08d5cbe7.png",
-    single: null,
+    bg: "radial-gradient(120% 90% at 60% 45%, #FFF6F0 0%, #FFE2D3 45%, #FFC2AA 100%)",
+    ink: "#7A2E28",
+    dark: false,
   },
 ];
+
+export const bouquet = (u: Universe) => asset(`bouquet-${u.id}`);
+export const single = (u: Universe) => asset(`single-${u.id}`);
+export const PETALS_PER_SHEET = 9;
+export const petal = (u: Universe, n: number) => asset(`petal-${u.id}-${(n % PETALS_PER_SHEET) + 1}`);
+export const BUD_FRAMES = [1, 2, 3, 4, 5].map((n) => asset(`bud-${n}`));
